@@ -32,16 +32,22 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5rem;
+  }
   body {
     margin: 0;
     background: var(--bone);
     color: var(--ink);
     font-family: var(--sans);
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.65;
     overflow-x: hidden;
+    word-break: keep-all;
   }
+  :lang(ko), [lang="ko"] { word-break: keep-all; line-break: strict; }
 
   /* Subtle paper grain */
   body::before {
@@ -70,9 +76,10 @@
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    background: linear-gradient(to bottom, rgba(244,236,218,0.94), rgba(244,236,218,0.6) 80%, transparent);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(244,236,218,0.85);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    border-bottom: 1px solid var(--line-soft);
   }
   .topbar .mark { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
   .topbar .mark .dot {
@@ -146,11 +153,11 @@
   }
   .hero-sub {
     font-family: var(--kr-serif);
-    font-weight: 300;
-    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
-    line-height: 1.5;
+    font-weight: 400;
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    line-height: 1.7;
     color: var(--ink-soft);
-    max-width: 50ch;
+    max-width: 56ch;
     margin: 0 0 2.5rem;
   }
   .hero-foot {
@@ -243,11 +250,12 @@
   }
   .section-kr {
     font-family: var(--kr-serif);
-    font-weight: 300;
-    font-size: 1.1rem;
+    font-weight: 400;
+    font-size: 1.08rem;
+    line-height: 1.75;
     color: var(--ink-soft);
     margin-bottom: 3rem;
-    max-width: 56ch;
+    max-width: 58ch;
   }
 
   /* ---------- PROBLEM SECTION ---------- */
@@ -255,14 +263,11 @@
     background: var(--ink);
     color: var(--bone);
   }
-  .problem .section-num,
-  .problem .section-num::before { color: var(--bone-deep); background: var(--bone-deep); }
-  .problem .section-num { background: transparent; }
   .problem .section-num { color: var(--bone-deep); }
   .problem .section-num::before { background: var(--bone-deep); }
   .problem .section-title { color: var(--bone); }
   .problem .section-title em { color: var(--rust-bright); }
-  .problem .section-kr { color: rgba(244,236,218,0.7); }
+  .problem .section-kr { color: rgba(244,236,218,0.78); }
 
   .problem-grid {
     display: grid;
@@ -272,15 +277,18 @@
     border-top: 1px solid rgba(244,236,218,0.18);
   }
   .problem-cell {
-    padding: 2.5rem 2rem 2.5rem 0;
+    padding: 2.5rem 2rem;
     border-right: 1px solid rgba(244,236,218,0.18);
-    border-bottom: 1px solid rgba(244,236,218,0.18);
   }
+  .problem-cell:nth-child(3n+1) { padding-left: 0; }
   .problem-cell:nth-child(3n) { border-right: none; padding-right: 0; }
-  .problem-cell:last-child { border-bottom: none; }
   @media (max-width: 800px) {
-    .problem-grid { grid-template-columns: 1fr; }
-    .problem-cell { padding: 2rem 0; border-right: none !important; }
+    .problem-grid { grid-template-columns: 1fr; border-top: none; }
+    .problem-cell {
+      padding: 2rem 0 !important;
+      border-right: none !important;
+      border-top: 1px solid rgba(244,236,218,0.18);
+    }
   }
   .problem-cell .num {
     font-family: var(--mono);
@@ -343,13 +351,14 @@
   }
   .organism-text p {
     font-size: 1.05rem;
-    line-height: 1.7;
+    line-height: 1.75;
     margin: 0 0 1.4rem;
     color: var(--ink-soft);
   }
   .organism-text .kr {
     font-family: var(--kr-serif);
-    font-weight: 300;
+    font-weight: 400;
+    line-height: 1.85;
   }
   .quote-bar {
     border-left: 2px solid var(--teal);
@@ -399,25 +408,27 @@
     margin-bottom: 2rem;
   }
   .spec-list {
-    list-style: none;
-    padding: 0;
     margin: 0;
-  }
-  .spec-list li {
     display: grid;
-    grid-template-columns: 1.6fr 2fr;
+    gap: 0;
+  }
+  .spec-list .row {
+    display: grid;
+    grid-template-columns: 1.4fr 2fr;
     gap: 1rem;
     padding: 0.85rem 0;
     border-bottom: 1px solid rgba(244,236,218,0.12);
     font-size: 0.92rem;
+    align-items: baseline;
   }
-  .spec-list li:last-child { border-bottom: none; }
+  .spec-list .row:last-child { border-bottom: none; }
   .spec-list dt {
     font-family: var(--mono);
     font-size: 0.72rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(244,236,218,0.55);
+    color: rgba(244,236,218,0.6);
+    margin: 0;
   }
   .spec-list dd { margin: 0; color: var(--bone); }
 
@@ -492,10 +503,15 @@
     .novelty-intro { grid-template-columns: 1fr; gap: 1rem; }
   }
   .novelty-intro p {
-    font-size: 1.08rem;
-    line-height: 1.6;
+    font-size: 1.05rem;
+    line-height: 1.7;
     color: var(--ink-soft);
     margin: 0;
+  }
+  .novelty-intro p.kr {
+    font-family: var(--kr-serif);
+    font-weight: 400;
+    line-height: 1.85;
   }
   .novelty-stack {
     display: flex;
@@ -569,14 +585,19 @@
     .phase-grid { grid-template-columns: 1fr; }
   }
   .phase {
-    padding: 3rem 2rem 3rem 0;
+    padding: 3rem 2rem;
     border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
     position: relative;
   }
+  .phase:nth-child(3n+1) { padding-left: 0; }
   .phase:nth-child(3n) { border-right: none; padding-right: 0; }
   @media (max-width: 900px) {
-    .phase { padding: 2.5rem 0; border-right: none !important; }
+    .phase-grid { border-top: none; }
+    .phase {
+      padding: 2.5rem 0 !important;
+      border-right: none !important;
+      border-top: 1px solid var(--line);
+    }
   }
   .phase-tag {
     font-family: var(--mono);
@@ -598,11 +619,11 @@
   }
   .phase .objective {
     font-family: var(--kr-serif);
-    font-weight: 300;
+    font-weight: 400;
     color: var(--ink-soft);
     margin-bottom: 1.5rem;
     font-size: 0.96rem;
-    line-height: 1.55;
+    line-height: 1.75;
   }
   .phase ul {
     list-style: none;
@@ -861,10 +882,10 @@
   .ft-title em { font-style: italic; color: var(--teal-bright); font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 400; }
   .ft-desc {
     font-family: var(--kr-serif);
-    font-weight: 300;
+    font-weight: 400;
     font-size: 0.95rem;
-    color: rgba(244,236,218,0.7);
-    line-height: 1.6;
+    color: rgba(244,236,218,0.78);
+    line-height: 1.8;
     margin: 0;
   }
   .ft-col h6 {
@@ -1090,16 +1111,16 @@
         <h4>Specimen Profile</h4>
         <p class="latin">Halobacteriovorax</p>
         <p class="gen">marinus · litoralis · vibrionivorans</p>
-        <ul class="spec-list">
-          <li><dt>Family</dt><dd>Halobacteriovoraceae</dd></li>
-          <li><dt>Cell shape</dt><dd>Comma-shaped vibrioid</dd></li>
-          <li><dt>Cell size</dt><dd>0.3–0.5 × 0.5–1.4 µm</dd></li>
-          <li><dt>Motility</dt><dd>Single sheathed polar flagellum</dd></li>
-          <li><dt>Top speed</dt><dd>≈ 160 µm s⁻¹</dd></li>
-          <li><dt>Salinity range</dt><dd>5–30 ppt (NaCl required)</dd></li>
-          <li><dt>Prey</dt><dd>Gram-negative bacteria (incl. <i>Vibrio</i>)</dd></li>
-          <li><dt>Eukaryotic effect</dt><dd>None — non-pathogenic</dd></li>
-        </ul>
+        <dl class="spec-list">
+          <div class="row"><dt>Family</dt><dd>Halobacteriovoraceae</dd></div>
+          <div class="row"><dt>Cell shape</dt><dd>Comma-shaped vibrioid</dd></div>
+          <div class="row"><dt>Cell size</dt><dd>0.3–0.5 × 0.5–1.4 µm</dd></div>
+          <div class="row"><dt>Motility</dt><dd>Single sheathed polar flagellum</dd></div>
+          <div class="row"><dt>Top speed</dt><dd>≈ 160 µm s⁻¹</dd></div>
+          <div class="row"><dt>Salinity range</dt><dd>5–30 ppt (NaCl required)</dd></div>
+          <div class="row"><dt>Prey</dt><dd>Gram-negative bacteria (incl. <i>Vibrio</i>)</dd></div>
+          <div class="row"><dt>Eukaryotic effect</dt><dd>None — non-pathogenic</dd></div>
+        </dl>
       </aside>
     </div>
 
@@ -1178,7 +1199,7 @@
         Freshwater predators in freshwater systems. Predator-as-medicine, not predator-as-treatment.
         This project repositions the entire frame.
       </p>
-      <p class="reveal" style="font-family: var(--kr-serif); font-weight:300;">
+      <p class="reveal kr">
         기존 BALO 양식 연구는 담수종(<i>Bdellovibrio bacteriovorus</i>)을 담수 환경에서 사용했습니다.
         한국 해양 양식은 다른 생리·다른 염도·다른 온도 — 다른 종을 요구합니다.
         본 연구는 그 공백을 정확히 겨냥합니다.
