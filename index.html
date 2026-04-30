@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Marine Predatory Bacteria (Halobacteriovorax) as Biological Treatment for Korean Aquaculture Effluent — A WWCH 2026 Research Project">
+<title>Halobacteriovorax · Marine Biocontrol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #f4ecda;
+    --bone-deep: #ebe1cb;
+    --ink: #0d1b2a;
+    --ink-soft: #1c2e44;
+    --teal: #1d6b6e;
+    --teal-bright: #2a9296;
+    --rust: #a64d3e;
+    --rust-bright: #c25d4b;
+    --sepia: #8a7654;
+    --line: rgba(13, 27, 42, 0.16);
+    --line-soft: rgba(13, 27, 42, 0.08);
+
+    --serif: "Fraunces", "Noto Serif KR", Georgia, serif;
+    --sans: "IBM Plex Sans", "Noto Sans KR", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --kr-serif: "Noto Serif KR", "Fraunces", serif;
+
+    --max: 1280px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(13,27,42,0.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+
+  ::selection { background: var(--ink); color: var(--bone); }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 1rem var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: linear-gradient(to bottom, rgba(244,236,218,0.94), rgba(244,236,218,0.6) 80%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .topbar .mark { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
+  .topbar .mark .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px rgba(29,107,110,0.18);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(29,107,110,0.18); }
+    50% { box-shadow: 0 0 0 8px rgba(29,107,110,0.04); }
+  }
+  .topbar nav { display: flex; gap: 1.5rem; }
+  .topbar nav a {
+    color: var(--ink);
+    opacity: 0.6;
+    text-decoration: none;
+    transition: opacity 0.3s;
+  }
+  .topbar nav a:hover { opacity: 1; }
+  @media (max-width: 720px) {
+    .topbar nav { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    padding: 7rem var(--gutter) 4rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: end;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-meta {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  .hero-meta::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: var(--teal);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 0, "wght" 350;
+    font-size: clamp(2.6rem, 7.5vw, 6.4rem);
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    margin: 0 0 2.2rem;
+    max-width: 14ch;
+    color: var(--ink);
+  }
+  .hero-title em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "wght" 400;
+    color: var(--teal);
+  }
+  .hero-title .strike {
+    position: relative;
+    color: var(--rust);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 400;
+  }
+  .hero-sub {
+    font-family: var(--kr-serif);
+    font-weight: 300;
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 50ch;
+    margin: 0 0 2.5rem;
+  }
+  .hero-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem 3.5rem;
+    align-items: end;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .hero-foot dl { margin: 0; }
+  .hero-foot dt {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 0.5rem;
+  }
+  .hero-foot dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+  }
+  .hero-corner {
+    position: absolute;
+    top: 6.5rem;
+    right: var(--gutter);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    text-align: right;
+    line-height: 1.8;
+  }
+  @media (max-width: 720px) {
+    .hero-corner { display: none; }
+    .hero-title { max-width: 100%; }
+  }
+
+  /* Animated decorative element */
+  .hero-cycle {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 4rem;
+    width: 180px;
+    height: 180px;
+    opacity: 0.85;
+  }
+  @media (max-width: 900px) {
+    .hero-cycle { display: none; }
+  }
+
+  /* ---------- SECTION COMMON ---------- */
+  section {
+    padding: 6rem var(--gutter);
+    position: relative;
+    z-index: 2;
+  }
+  .container { max-width: var(--max); margin: 0 auto; }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-num::before {
+    content: "";
+    width: 24px; height: 1px; background: var(--sepia);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 400;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem;
+    max-width: 22ch;
+  }
+  .section-title em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 400;
+  }
+  .section-kr {
+    font-family: var(--kr-serif);
+    font-weight: 300;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    margin-bottom: 3rem;
+    max-width: 56ch;
+  }
+
+  /* ---------- PROBLEM SECTION ---------- */
+  .problem {
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .problem .section-num,
+  .problem .section-num::before { color: var(--bone-deep); background: var(--bone-deep); }
+  .problem .section-num { background: transparent; }
+  .problem .section-num { color: var(--bone-deep); }
+  .problem .section-num::before { background: var(--bone-deep); }
+  .problem .section-title { color: var(--bone); }
+  .problem .section-title em { color: var(--rust-bright); }
+  .problem .section-kr { color: rgba(244,236,218,0.7); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(244,236,218,0.18);
+  }
+  .problem-cell {
+    padding: 2.5rem 2rem 2.5rem 0;
+    border-right: 1px solid rgba(244,236,218,0.18);
+    border-bottom: 1px solid rgba(244,236,218,0.18);
+  }
+  .problem-cell:nth-child(3n) { border-right: none; padding-right: 0; }
+  .problem-cell:last-child { border-bottom: none; }
+  @media (max-width: 800px) {
+    .problem-grid { grid-template-columns: 1fr; }
+    .problem-cell { padding: 2rem 0; border-right: none !important; }
+  }
+  .problem-cell .num {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--rust-bright);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+  .problem-cell h3 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 50, "wght" 400;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    margin: 0 0 0.8rem;
+    color: var(--bone);
+  }
+  .problem-cell p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: rgba(244,236,218,0.78);
+    margin: 0;
+  }
+  .problem-stat {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(244,236,218,0.18);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+  .problem-stat .figure {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 0, "wght" 300;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1;
+    color: var(--rust-bright);
+    margin-bottom: 0.4rem;
+  }
+  .problem-stat .lbl {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(244,236,218,0.6);
+  }
+
+  /* ---------- ORGANISM SECTION ---------- */
+  .organism {
+    background: var(--bone);
+    overflow: hidden;
+  }
+  .organism-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .organism-layout { grid-template-columns: 1fr; gap: 3rem; }
+  }
+  .organism-text p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0 0 1.4rem;
+    color: var(--ink-soft);
+  }
+  .organism-text .kr {
+    font-family: var(--kr-serif);
+    font-weight: 300;
+  }
+  .quote-bar {
+    border-left: 2px solid var(--teal);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    margin: 2rem 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "wght" 400;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: var(--teal);
+  }
+  .organism-card {
+    background: var(--ink);
+    color: var(--bone);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .organism-card::before {
+    content: "";
+    position: absolute;
+    inset: 1rem;
+    border: 1px solid rgba(244,236,218,0.18);
+    pointer-events: none;
+  }
+  .organism-card h4 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal-bright);
+    margin: 0 0 2rem;
+  }
+  .organism-card .latin {
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 350;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.1;
+    margin: 0 0 0.5rem;
+  }
+  .organism-card .gen {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: rgba(244,236,218,0.55);
+    margin-bottom: 2rem;
+  }
+  .spec-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .spec-list li {
+    display: grid;
+    grid-template-columns: 1.6fr 2fr;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(244,236,218,0.12);
+    font-size: 0.92rem;
+  }
+  .spec-list li:last-child { border-bottom: none; }
+  .spec-list dt {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(244,236,218,0.55);
+  }
+  .spec-list dd { margin: 0; color: var(--bone); }
+
+  /* Lifecycle SVG diagram */
+  .lifecycle {
+    margin: 4rem 0 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .lifecycle-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 2rem;
+  }
+  .lifecycle-stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 800px) {
+    .lifecycle-stages { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stage svg {
+    width: 100%;
+    max-width: 140px;
+    height: 110px;
+    margin-bottom: 1rem;
+  }
+  .stage h5 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 450;
+    font-size: 1.08rem;
+    margin: 0 0 0.3rem;
+  }
+  .stage .stagenum {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.3rem;
+  }
+  .stage p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ---------- NOVELTY SECTION ---------- */
+  .novelty {
+    background: var(--bone-deep);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .novelty-intro {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    margin-bottom: 5rem;
+    align-items: end;
+  }
+  @media (max-width: 800px) {
+    .novelty-intro { grid-template-columns: 1fr; gap: 1rem; }
+  }
+  .novelty-intro p {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .novelty-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .layer {
+    display: grid;
+    grid-template-columns: 6rem 1fr 2fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .layer:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 800px) {
+    .layer { grid-template-columns: 1fr; gap: 0.8rem; }
+  }
+  .layer-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 350;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--teal);
+  }
+  .layer-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 0.6rem;
+  }
+  .layer h3 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 450;
+    font-size: 1.55rem;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .layer p {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .layer .vs {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bone);
+    border-left: 2px solid var(--rust);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .layer .vs strong { color: var(--rust); font-weight: 500; }
+
+  /* ---------- METHODOLOGY ---------- */
+  .method {
+    background: var(--bone);
+  }
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .phase-grid { grid-template-columns: 1fr; }
+  }
+  .phase {
+    padding: 3rem 2rem 3rem 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .phase:nth-child(3n) { border-right: none; padding-right: 0; }
+  @media (max-width: 900px) {
+    .phase { padding: 2.5rem 0; border-right: none !important; }
+  }
+  .phase-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--teal);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .phase-tag .bar { width: 24px; height: 1px; background: var(--teal); }
+  .phase h4 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 400;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+  }
+  .phase .objective {
+    font-family: var(--kr-serif);
+    font-weight: 300;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+  .phase ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+  }
+  .phase ul li {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    padding: 0.4rem 0 0.4rem 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .phase ul li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+  }
+  .phase .output {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--sepia);
+    border-top: 1px dashed var(--line);
+    padding-top: 1rem;
+    margin-top: 1.5rem;
+    line-height: 1.6;
+  }
+  .phase .output strong {
+    color: var(--ink);
+    display: block;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* Temperature gradient visual */
+  .temp-strip {
+    margin: 4rem 0 2rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .temp-strip h5 {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin: 0 0 0.5rem;
+  }
+  .temp-strip h6 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 400;
+    font-size: 1.5rem;
+    margin: 0 0 2rem;
+  }
+  .temp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 700px) { .temp-grid { grid-template-columns: repeat(2, 1fr); } }
+  .temp {
+    padding: 1.5rem 1.2rem;
+    border-right: 1px solid var(--line);
+    position: relative;
+  }
+  .temp:last-child { border-right: none; }
+  .temp .deg {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 0, "wght" 300;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+  .temp .scenario {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--sepia);
+    letter-spacing: 0.1em;
+    margin-top: 0.6rem;
+    text-transform: uppercase;
+  }
+  .temp .desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-top: 0.4rem;
+    line-height: 1.4;
+  }
+  .temp:nth-child(1) .deg { color: #4a8b9b; }
+  .temp:nth-child(2) .deg { color: #6da57e; }
+  .temp:nth-child(3) .deg { color: #c69e3c; }
+  .temp:nth-child(4) .deg { color: var(--rust); }
+
+  /* ---------- IMPACT SECTION ---------- */
+  .impact {
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .impact .section-num { color: var(--bone-deep); }
+  .impact .section-num::before { background: var(--bone-deep); }
+  .impact .section-title { color: var(--bone); }
+  .impact .section-title em { color: var(--teal-bright); }
+  .impact .section-kr { color: rgba(244,236,218,0.7); }
+
+  .sdg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  @media (max-width: 900px) { .sdg-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .sdg-grid { grid-template-columns: 1fr; } }
+  .sdg {
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(244,236,218,0.18);
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .sdg:hover {
+    background: rgba(42,146,150,0.08);
+    border-color: var(--teal-bright);
+  }
+  .sdg .num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 350;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--teal-bright);
+    margin-bottom: 0.6rem;
+  }
+  .sdg h5 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 450;
+    font-size: 1.1rem;
+    margin: 0 0 0.8rem;
+    color: var(--bone);
+  }
+  .sdg p {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: rgba(244,236,218,0.7);
+    margin: 0;
+  }
+
+  .outcomes {
+    margin-top: 5rem;
+    padding-top: 4rem;
+    border-top: 1px solid rgba(244,236,218,0.18);
+  }
+  .outcomes h4 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 400;
+    font-size: 1.8rem;
+    margin: 0 0 2.5rem;
+    max-width: 30ch;
+    line-height: 1.2;
+  }
+  .outcomes-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 3rem;
+  }
+  @media (max-width: 700px) { .outcomes-list { grid-template-columns: 1fr; } }
+  .outcome-item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .outcome-item .o-num {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--teal-bright);
+    padding-top: 0.3rem;
+    letter-spacing: 0.1em;
+  }
+  .outcome-item p {
+    margin: 0;
+    color: var(--bone);
+    line-height: 1.5;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline {
+    background: var(--bone);
+  }
+  .tl-list {
+    margin-top: 3rem;
+    border-top: 1px solid var(--line);
+  }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 8rem 1fr 2.5fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  @media (max-width: 700px) {
+    .tl-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.2rem 0; }
+  }
+  .tl-month {
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 350;
+    font-size: 1.4rem;
+    color: var(--teal);
+  }
+  .tl-tag {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sepia);
+  }
+  .tl-desc {
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+  .tl-row.final {
+    background: var(--ink);
+    color: var(--bone);
+    margin-top: 1.5rem;
+    padding: 2rem 1.5rem;
+  }
+  .tl-row.final .tl-month { color: var(--rust-bright); }
+  .tl-row.final .tl-tag { color: rgba(244,236,218,0.6); }
+  .tl-row.final .tl-desc { color: var(--bone); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 5rem var(--gutter) 3rem;
+    background: var(--ink);
+    color: var(--bone);
+    border-top: 1px solid rgba(244,236,218,0.18);
+  }
+  .ft-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(244,236,218,0.18);
+  }
+  @media (max-width: 800px) { .ft-top { grid-template-columns: 1fr; gap: 2rem; } }
+  .ft-title {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 50, "wght" 350;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+  }
+  .ft-title em { font-style: italic; color: var(--teal-bright); font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 400; }
+  .ft-desc {
+    font-family: var(--kr-serif);
+    font-weight: 300;
+    font-size: 0.95rem;
+    color: rgba(244,236,218,0.7);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .ft-col h6 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin: 0 0 1rem;
+  }
+  .ft-col ul { list-style: none; padding: 0; margin: 0; }
+  .ft-col li { padding: 0.3rem 0; font-size: 0.9rem; color: rgba(244,236,218,0.78); }
+  .ft-col li a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: border 0.2s; }
+  .ft-col li a:hover { border-bottom-color: var(--teal-bright); }
+  .ft-bottom {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: rgba(244,236,218,0.5);
+    text-transform: uppercase;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .topbar .mark .dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== TOP BAR ============== -->
+<div class="topbar">
+  <div class="mark">
+    <span class="dot"></span>
+    <span>Halobacteriovorax · WWCH 2026</span>
+  </div>
+  <nav>
+    <a href="#problem">문제</a>
+    <a href="#organism">예측자</a>
+    <a href="#novelty">신규성</a>
+    <a href="#method">방법</a>
+    <a href="#impact">영향</a>
+  </nav>
+</div>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="hero-corner">
+    Korea International Water Week<br>
+    World Water Challenge<br>
+    Submission · 2026
+  </div>
+
+  <div class="hero-meta">A Research Proposal for Marine Biocontrol</div>
+
+  <h1 class="hero-title reveal in">
+    Hunting the <span class="strike">resistant</span> with the <em>natural</em>.
+  </h1>
+
+  <p class="hero-sub reveal in">
+    한국 해양 양식장 배출수의 항생제 내성 비브리오를 줄이기 위한
+    해양 포식성 박테리아 기반 생물학적 처리 기술의 제안.
+    A study on marine predatory bacteria as biological treatment for antibiotic-resistant
+    <em>Vibrio</em> in Korean aquaculture effluent under climate-relevant temperatures.
+  </p>
+
+  <div class="hero-foot reveal in">
+    <dl>
+      <dt>Organism</dt>
+      <dd><i>Halobacteriovorax</i> spp.</dd>
+    </dl>
+    <dl>
+      <dt>Target Pathogen</dt>
+      <dd>Antibiotic-Resistant <i>Vibrio</i></dd>
+    </dl>
+    <dl>
+      <dt>Domain</dt>
+      <dd>Korean Marine Aquaculture</dd>
+    </dl>
+    <dl>
+      <dt>Category</dt>
+      <dd>Environment Preservation Technology</dd>
+    </dl>
+  </div>
+
+  <!-- decorative micro-cycle -->
+  <svg class="hero-cycle" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="prey" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#c25d4b" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#a64d3e" stop-opacity="0.4"/>
+      </radialGradient>
+    </defs>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="#0d1b2a" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.4"/>
+    <circle cx="100" cy="100" r="32" fill="url(#prey)"/>
+    <circle cx="100" cy="100" r="32" fill="none" stroke="#0d1b2a" stroke-width="0.8" opacity="0.3"/>
+    <!-- orbiting predator -->
+    <g>
+      <ellipse cx="100" cy="22" rx="6" ry="2.4" fill="#1d6b6e">
+        <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="9s" repeatCount="indefinite"/>
+      </ellipse>
+      <line x1="100" y1="22" x2="100" y2="14" stroke="#1d6b6e" stroke-width="0.8">
+        <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="9s" repeatCount="indefinite"/>
+      </line>
+    </g>
+    <text x="100" y="180" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#8a7654" letter-spacing="2">PREDATION CYCLE</text>
+  </svg>
+</section>
+
+<!-- ============== PROBLEM ============== -->
+<section id="problem" class="problem">
+  <div class="container">
+    <div class="section-num reveal">§ 01 · The Problem</div>
+    <h2 class="section-title reveal">
+      A crisis at the intersection of <em>disease, resistance, and climate.</em>
+    </h2>
+    <p class="section-kr reveal">
+      한국의 해양 양식 산업은 세 가지 위기가 교차하는 지점에 있습니다 —
+      박테리아 감염, 항생제 내성, 그리고 기후 변화.
+      현재의 해법은 문제를 더 키우고 있습니다.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-cell reveal">
+        <div class="num">— 01</div>
+        <h3>Antibiotic Resistance Cycle</h3>
+        <p>
+          Conventional vibriosis treatment relies on antibiotics. Their overuse drives
+          the spread of resistance genes through Korean coastal waters, weakening
+          treatment efficacy and amplifying public health risk.
+        </p>
+      </div>
+      <div class="problem-cell reveal">
+        <div class="num">— 02</div>
+        <h3>Flow-Through Discharge</h3>
+        <p>
+          Korean marine aquaculture — over 280 olive flounder farms on Jeju alone —
+          operates flow-through systems that release pathogens and resistance genes
+          directly into the coastal environment.
+        </p>
+      </div>
+      <div class="problem-cell reveal">
+        <div class="num">— 03</div>
+        <h3>Warming Sea Surface</h3>
+        <p>
+          Rising sea temperatures expand the seasonal window for <i>Vibrio</i>
+          proliferation. The window is widening every year. The treatments
+          we have do not scale with the threat.
+        </p>
+      </div>
+    </div>
+
+    <div class="problem-stat">
+      <div class="reveal">
+        <div class="figure">280<span style="font-size:0.4em">+</span></div>
+        <div class="lbl">Flounder farms · Jeju Island</div>
+      </div>
+      <div class="reveal">
+        <div class="figure">3-log</div>
+        <div class="lbl"><i>V. alginolyticus</i> reduction by BALO in 10h<sup>*</sup></div>
+      </div>
+      <div class="reveal">
+        <div class="figure">+5°C</div>
+        <div class="lbl">Worst-case warming scenario tested</div>
+      </div>
+      <div class="reveal">
+        <div class="figure">73%</div>
+        <div class="lbl">Larval mortality reduction in prior BALO study<sup>**</sup></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ORGANISM ============== -->
+<section id="organism" class="organism">
+  <div class="container">
+    <div class="section-num reveal">§ 02 · The Predator</div>
+    <h2 class="section-title reveal">
+      A <em>living antibiotic</em> already swimming in the ocean.
+    </h2>
+
+    <div class="organism-layout">
+      <div class="organism-text reveal">
+        <p>
+          <i>Halobacteriovorax</i> is a genus of marine, obligate predatory bacteria.
+          Smaller than <i>E. coli</i>. Faster than almost anything else in seawater —
+          up to <strong>160 µm/s</strong>, more than a hundred body-lengths per second.
+          They hunt only Gram-negative prey. They cannot replicate without one.
+        </p>
+        <p class="kr">
+          1962년 처음 발견된 BALO(Bdellovibrio and Like Organisms)는
+          외막을 뚫고 주변세포질에 침입한 뒤, 숙주의 펩티도글리칸을
+          재가공하여 자신의 성장 챔버 — 'bdelloplast'를 만듭니다.
+          숙주의 단백질과 핵산을 양분으로 분열한 다음 다시 바다로 돌아갑니다.
+        </p>
+        <div class="quote-bar">
+          They are the smallest known cellular hunters of the microbial world.
+        </div>
+        <p>
+          Crucially: they are not pathogenic. They cannot grow in or infect
+          eukaryotic cells. When prey runs out, the population self-limits and
+          collapses. They are biological scalpels with a built-in off-switch.
+        </p>
+      </div>
+
+      <aside class="organism-card reveal">
+        <h4>Specimen Profile</h4>
+        <p class="latin">Halobacteriovorax</p>
+        <p class="gen">marinus · litoralis · vibrionivorans</p>
+        <ul class="spec-list">
+          <li><dt>Family</dt><dd>Halobacteriovoraceae</dd></li>
+          <li><dt>Cell shape</dt><dd>Comma-shaped vibrioid</dd></li>
+          <li><dt>Cell size</dt><dd>0.3–0.5 × 0.5–1.4 µm</dd></li>
+          <li><dt>Motility</dt><dd>Single sheathed polar flagellum</dd></li>
+          <li><dt>Top speed</dt><dd>≈ 160 µm s⁻¹</dd></li>
+          <li><dt>Salinity range</dt><dd>5–30 ppt (NaCl required)</dd></li>
+          <li><dt>Prey</dt><dd>Gram-negative bacteria (incl. <i>Vibrio</i>)</dd></li>
+          <li><dt>Eukaryotic effect</dt><dd>None — non-pathogenic</dd></li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- Lifecycle -->
+    <div class="lifecycle reveal">
+      <div class="lifecycle-title">Predation Cycle · 4 Stages · ≈ 4 hours total</div>
+      <div class="lifecycle-stages">
+
+        <div class="stage">
+          <svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="40" cy="55" rx="14" ry="6" fill="none" stroke="#1d6b6e" stroke-width="1.4"/>
+            <line x1="54" y1="55" x2="62" y2="55" stroke="#1d6b6e" stroke-width="1"/>
+            <path d="M 26 55 Q 18 50 22 45" fill="none" stroke="#1d6b6e" stroke-width="0.8"/>
+            <text x="40" y="92" text-anchor="middle" font-family="IBM Plex Mono" font-size="6" fill="#8a7654" letter-spacing="1">free-swimming</text>
+            <text x="100" y="55" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#1d6b6e">→</text>
+          </svg>
+          <span class="stagenum">Stage I</span>
+          <h5>Attack Phase</h5>
+          <p>Chemotactic search via flagellum. Free-swimming, comma-shaped, hunting.</p>
+        </div>
+
+        <div class="stage">
+          <svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="70" cy="55" r="22" fill="none" stroke="#a64d3e" stroke-width="1.2"/>
+            <ellipse cx="44" cy="55" rx="9" ry="4" fill="#1d6b6e" stroke="#1d6b6e"/>
+            <line x1="48" y1="55" x2="56" y2="55" stroke="#1d6b6e" stroke-width="1"/>
+            <text x="70" y="92" text-anchor="middle" font-family="IBM Plex Mono" font-size="6" fill="#8a7654" letter-spacing="1">prey + predator</text>
+          </svg>
+          <span class="stagenum">Stage II</span>
+          <h5>Attachment</h5>
+          <p>Type-IV pili recognition. Outer membrane breached enzymatically. ~15 min.</p>
+        </div>
+
+        <div class="stage">
+          <svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="70" cy="55" r="24" fill="rgba(166,77,62,0.1)" stroke="#a64d3e" stroke-width="1.2"/>
+            <path d="M 60 45 Q 70 40 80 45 Q 84 55 80 65 Q 70 70 60 65 Q 56 55 60 45 Z" fill="#1d6b6e" opacity="0.85"/>
+            <text x="70" y="92" text-anchor="middle" font-family="IBM Plex Mono" font-size="6" fill="#8a7654" letter-spacing="1">bdelloplast</text>
+          </svg>
+          <span class="stagenum">Stage III</span>
+          <h5>Growth</h5>
+          <p>Predator elongates as filament inside the periplasm. Host nutrients consumed. ~3–4 h.</p>
+        </div>
+
+        <div class="stage">
+          <svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="70" cy="55" r="22" fill="none" stroke="#a64d3e" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <ellipse cx="58" cy="48" rx="6" ry="2.4" fill="#1d6b6e"/>
+            <ellipse cx="80" cy="48" rx="6" ry="2.4" fill="#1d6b6e" transform="rotate(20 80 48)"/>
+            <ellipse cx="60" cy="62" rx="6" ry="2.4" fill="#1d6b6e" transform="rotate(-15 60 62)"/>
+            <ellipse cx="82" cy="64" rx="6" ry="2.4" fill="#1d6b6e" transform="rotate(35 82 64)"/>
+            <text x="70" y="92" text-anchor="middle" font-family="IBM Plex Mono" font-size="6" fill="#8a7654" letter-spacing="1">3–6 progeny</text>
+          </svg>
+          <span class="stagenum">Stage IV</span>
+          <h5>Lysis · Release</h5>
+          <p>Filament septates into 3–6 progeny. Bdelloplast lysed. Hunters return to seawater.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== NOVELTY ============== -->
+<section id="novelty" class="novelty">
+  <div class="container">
+    <div class="section-num reveal">§ 03 · The Claim</div>
+    <h2 class="section-title reveal">
+      Three layers of <em>defensible novelty.</em>
+    </h2>
+
+    <div class="novelty-intro">
+      <p class="reveal">
+        Prior BALO research used the wrong organism for the wrong environment.
+        Freshwater predators in freshwater systems. Predator-as-medicine, not predator-as-treatment.
+        This project repositions the entire frame.
+      </p>
+      <p class="reveal" style="font-family: var(--kr-serif); font-weight:300;">
+        기존 BALO 양식 연구는 담수종(<i>Bdellovibrio bacteriovorus</i>)을 담수 환경에서 사용했습니다.
+        한국 해양 양식은 다른 생리·다른 염도·다른 온도 — 다른 종을 요구합니다.
+        본 연구는 그 공백을 정확히 겨냥합니다.
+      </p>
+    </div>
+
+    <div class="novelty-stack">
+
+      <div class="layer reveal">
+        <div class="layer-num">i.</div>
+        <div>
+          <div class="layer-label">Organism Novelty</div>
+          <h3>Marine BALO, not freshwater BALO.</h3>
+        </div>
+        <div>
+          <p>
+            All known BALO aquaculture studies use <i>Bdellovibrio bacteriovorus</i> —
+            a freshwater organism. Korean marine aquaculture requires <i>Halobacteriovorax</i>:
+            taxonomically distinct, physiologically halophilic, with different temperature
+            optima and prey preferences.
+          </p>
+          <div class="vs">
+            <strong>Prior:</strong> freshwater predator → freshwater system<br>
+            <strong>This work:</strong> halophilic predator → Korean coastal seawater
+          </div>
+        </div>
+      </div>
+
+      <div class="layer reveal">
+        <div class="layer-num">ii.</div>
+        <div>
+          <div class="layer-label">Application Novelty</div>
+          <h3>Water treatment infrastructure, not animal medicine.</h3>
+        </div>
+        <div>
+          <p>
+            Existing aquaculture biocontrol studies treat sick animals or rearing water.
+            This project re-frames BALO as an effluent treatment step — pre-treating the water
+            before it enters coastal ecosystems. A water-engineering approach to a biological problem.
+          </p>
+          <div class="vs">
+            <strong>Prior:</strong> dose the animal &nbsp;·&nbsp; cure the infection<br>
+            <strong>This work:</strong> dose the discharge &nbsp;·&nbsp; protect the coast
+          </div>
+        </div>
+      </div>
+
+      <div class="layer reveal">
+        <div class="layer-num">iii.</div>
+        <div>
+          <div class="layer-label">Climate Integration Novelty</div>
+          <h3>Tested against the warming we are actually getting.</h3>
+        </div>
+        <div>
+          <p>
+            <i>Halobacteriovorax</i> temperature optima are typically lower than freshwater BALOs.
+            Whether predation efficacy holds — or even improves — under warming-scenario sea
+            surface temperatures has never been measured in an applied effluent context.
+          </p>
+          <div class="vs">
+            <strong>Prior:</strong> ecological distribution surveys at ambient temperature<br>
+            <strong>This work:</strong> applied efficacy at 18 / 23 / 25 / 28 °C — current and projected
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== METHODOLOGY ============== -->
+<section id="method" class="method">
+  <div class="container">
+    <div class="section-num reveal">§ 04 · Methodology</div>
+    <h2 class="section-title reveal">
+      Three phases. <em>Isolate, predate, scale.</em>
+    </h2>
+    <p class="section-kr reveal">
+      한국 연안에서 직접 분리한 균주로, 시뮬레이션 배출수에서, 기후 시나리오 온도 구간에 걸쳐
+      포식 효율을 정량 측정합니다.
+    </p>
+
+    <div class="phase-grid">
+
+      <div class="phase reveal">
+        <div class="phase-tag"><span class="bar"></span>PHASE 01</div>
+        <h4>Isolation &<br>Identification</h4>
+        <p class="objective">한국 연안 양식장에서 포식자(<i>Halobacteriovorax</i>)와 먹이(항생제 내성 <i>Vibrio</i>)를 모두 채집·동정.</p>
+        <ul>
+          <li>Sampling at Tongyeong, Wando, Geoje, Jeju</li>
+          <li><i>Vibrio</i> isolation on TCBS + ampicillin</li>
+          <li>Antibiotic resistance profiling (Kirby-Bauer, 6 antibiotics)</li>
+          <li>BALO isolation via double-agar overlay plaque assay</li>
+          <li>16S rDNA sequencing &amp; NCBI BLAST identification</li>
+        </ul>
+        <div class="output">
+          <strong>Expected output</strong>
+          5–8 antibiotic-resistant <i>Vibrio</i> strains and 2–5 sequenced <i>Halobacteriovorax</i> isolates from Korean marine sites.
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="phase-tag"><span class="bar"></span>PHASE 02</div>
+        <h4>Predation<br>Efficacy</h4>
+        <p class="objective">시뮬레이션 양식 배출수에서 포식자–먹이 상호작용을 정량화하고 최적 투입 비율을 결정.</p>
+        <ul>
+          <li>Microcosm trials — sterile seawater + <i>Vibrio</i> at 10⁷ CFU/mL</li>
+          <li>Predator:prey ratios — 1:1, 1:10, 1:100</li>
+          <li>OD₆₀₀ + plate counts at 0, 12, 24, 36, 48 h</li>
+          <li>Antibiotic-resistant CFU enumeration on selective media</li>
+          <li>Statistics: Student's t-test, n = 3</li>
+        </ul>
+        <div class="output">
+          <strong>Expected output</strong>
+          Predation efficiency matrix; identification of optimal predator strain and MOI for Phase 03.
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="phase-tag"><span class="bar"></span>PHASE 03</div>
+        <h4>Climate<br>Gradient</h4>
+        <p class="objective">현재 및 +5°C 시나리오까지의 온도 구간에서 처리 효율의 회복탄력성을 측정.</p>
+        <ul>
+          <li>Top strain re-tested across 18 / 23 / 25 / 28 °C</li>
+          <li>Vibrio reduction kinetics at each temperature</li>
+          <li>Q₁₀ values for predation rate calculated</li>
+          <li>Two-way ANOVA: temperature × time, post-hoc Tukey HSD</li>
+          <li>Optional: oyster larval bioassay (<i>Crassostrea gigas</i>)</li>
+        </ul>
+        <div class="output">
+          <strong>Expected output</strong>
+          Temperature-efficacy profile; deployment protocol with recommended dosing &amp; thermal range.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Temperature gradient strip -->
+    <div class="temp-strip reveal">
+      <h5>Climate Gradient · Korean Sea Surface Temperatures</h5>
+      <h6>The treatment must scale with the threat — or fail.</h6>
+      <div class="temp-grid">
+        <div class="temp">
+          <div class="deg">18°</div>
+          <div class="scenario">Spring baseline</div>
+          <div class="desc">Below peak <i>Vibrio</i> season</div>
+        </div>
+        <div class="temp">
+          <div class="deg">23°</div>
+          <div class="scenario">Current summer peak</div>
+          <div class="desc">Height of <i>Vibrio</i> proliferation today</div>
+        </div>
+        <div class="temp">
+          <div class="deg">25°</div>
+          <div class="scenario">+2°C scenario</div>
+          <div class="desc">Near-term warming projection</div>
+        </div>
+        <div class="temp">
+          <div class="deg">28°</div>
+          <div class="scenario">+5°C scenario</div>
+          <div class="desc">Long-term extreme case</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== IMPACT ============== -->
+<section id="impact" class="impact">
+  <div class="container">
+    <div class="section-num reveal">§ 05 · Impact</div>
+    <h2 class="section-title reveal">
+      Aligned with <em>four</em> Sustainable Development Goals.
+    </h2>
+    <p class="section-kr reveal">
+      WWCH의 'Environment Preservation Technology' 카테고리에 정확히 부합 — 화학적 개입 없이,
+      자연 발생 미생물로, 한국 연안을 지키는 접근입니다.
+    </p>
+
+    <div class="sdg-grid">
+      <div class="sdg reveal">
+        <div class="num">06</div>
+        <h5>Clean Water &amp; Sanitation</h5>
+        <p>Reducing antibiotic-resistant bacteria in aquaculture discharge, without chemical inputs.</p>
+      </div>
+      <div class="sdg reveal">
+        <div class="num">14</div>
+        <h5>Life Below Water</h5>
+        <p>Preventing pathogen and resistance-gene release into Korean coastal ecosystems.</p>
+      </div>
+      <div class="sdg reveal">
+        <div class="num">02</div>
+        <h5>Zero Hunger</h5>
+        <p>Sustaining seafood production while eliminating antibiotic dependency in aquaculture.</p>
+      </div>
+      <div class="sdg reveal">
+        <div class="num">03</div>
+        <h5>Good Health</h5>
+        <p>Combating antimicrobial resistance at its environmental source — a One Health intervention.</p>
+      </div>
+    </div>
+
+    <div class="outcomes">
+      <h4>Expected outcomes for the field, not just for this study.</h4>
+      <div class="outcomes-list">
+        <div class="outcome-item reveal">
+          <span class="o-num">01 →</span>
+          <p>First characterization of <i>Halobacteriovorax</i> diversity in Korean coastal aquaculture environments.</p>
+        </div>
+        <div class="outcome-item reveal">
+          <span class="o-num">02 →</span>
+          <p>Quantitative predation efficiency data for marine BALO against antibiotic-resistant <i>Vibrio</i> in simulated effluent.</p>
+        </div>
+        <div class="outcome-item reveal">
+          <span class="o-num">03 →</span>
+          <p>Temperature-efficacy profile establishing climate resilience of the biological treatment.</p>
+        </div>
+        <div class="outcome-item reveal">
+          <span class="o-num">04 →</span>
+          <p>Deployable protocol for <i>Halobacteriovorax</i> dosing in Korean marine aquaculture effluent treatment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TIMELINE ============== -->
+<section class="timeline">
+  <div class="container">
+    <div class="section-num reveal">§ 06 · Timeline</div>
+    <h2 class="section-title reveal">
+      Working backward from <em>WWCH 2026.</em>
+    </h2>
+
+    <div class="tl-list">
+      <div class="tl-row reveal">
+        <div class="tl-month">June</div>
+        <div class="tl-tag">Field · Phase 01</div>
+        <div class="tl-desc">Submit research proposal · field sampling at coastal aquaculture sites · begin <i>Vibrio</i> isolation.</div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-month">July</div>
+        <div class="tl-tag">Phase 01 cont. · 02 begin</div>
+        <div class="tl-desc">Complete antibiotic resistance profiling and 16S sequencing · begin <i>Halobacteriovorax</i> isolation cycles.</div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-month">August</div>
+        <div class="tl-tag">Phase 02 · 03 begin</div>
+        <div class="tl-desc">Predation screening complete · temperature gradient experiments commence.</div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-month">September</div>
+        <div class="tl-tag">Phase 03 · Bioassay</div>
+        <div class="tl-desc">Climate gradient analysis · optional oyster larval bioassay · figure preparation.</div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-month">October</div>
+        <div class="tl-tag">Write-up</div>
+        <div class="tl-desc">Final report · presentation materials · rehearsal.</div>
+      </div>
+      <div class="tl-row final reveal">
+        <div class="tl-month">Nov 12</div>
+        <div class="tl-tag">WWCH Finals · Daegu</div>
+        <div class="tl-desc">Korea International Water Week · World Water Challenge presentation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="container">
+    <div class="ft-top">
+      <div>
+        <div class="ft-title">A biological treatment for the <em>resistant tide.</em></div>
+        <p class="ft-desc">
+          본 프로젝트 오버뷰는 World Water Challenge 2026 출품을 위한 연구 제안입니다.
+          모든 실험 설계, 신규성 분석, 그리고 SDG 매핑은 동봉된 BALO Research Report와
+          실험 디자인 문서를 기반으로 합니다.
+        </p>
+      </div>
+      <div class="ft-col">
+        <h6>Sections</h6>
+        <ul>
+          <li><a href="#problem">§ 01 · Problem</a></li>
+          <li><a href="#organism">§ 02 · The Predator</a></li>
+          <li><a href="#novelty">§ 03 · Novelty</a></li>
+          <li><a href="#method">§ 04 · Methodology</a></li>
+          <li><a href="#impact">§ 05 · Impact</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h6>References · Key</h6>
+        <ul>
+          <li>Stolp &amp; Petzold (1962)</li>
+          <li>Koval et al. (2015)</li>
+          <li>Ottaviani et al. (2018, 2020)</li>
+          <li>Hong et al. (2024)</li>
+          <li>Mun et al. (2025)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 · Halobacteriovorax Project · Submission Draft</span>
+      <span>Set in Fraunces &amp; IBM Plex · Built for KIWW</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal:not(.in)');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 60);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
