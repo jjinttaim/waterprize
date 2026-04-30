@@ -571,94 +571,219 @@
   }
   .layer .vs strong { color: var(--rust); font-weight: 500; }
 
-  /* ---------- METHODOLOGY ---------- */
+  /* ---------- METHODOLOGY / PROTOCOL ---------- */
   .method {
     background: var(--bone);
   }
-  .phase-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
+  .protocol-list {
+    margin-top: 3rem;
     border-top: 1px solid var(--line);
   }
+  .protocol-block {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 3.5rem;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
   @media (max-width: 900px) {
-    .phase-grid { grid-template-columns: 1fr; }
+    .protocol-block { grid-template-columns: 1fr; gap: 1.5rem; padding: 2.8rem 0; }
   }
-  .phase {
-    padding: 3rem 2rem;
-    border-right: 1px solid var(--line);
-    position: relative;
-  }
-  .phase:nth-child(3n+1) { padding-left: 0; }
-  .phase:nth-child(3n) { border-right: none; padding-right: 0; }
-  @media (max-width: 900px) {
-    .phase-grid { border-top: none; }
-    .phase {
-      padding: 2.5rem 0 !important;
-      border-right: none !important;
-      border-top: 1px solid var(--line);
-    }
-  }
-  .phase-tag {
+  .protocol-tag {
     font-family: var(--mono);
     font-size: 0.72rem;
     letter-spacing: 0.18em;
+    text-transform: uppercase;
     color: var(--teal);
-    margin-bottom: 1.2rem;
+    margin-bottom: 1rem;
     display: flex;
     align-items: center;
     gap: 0.6rem;
   }
-  .phase-tag .bar { width: 24px; height: 1px; background: var(--teal); }
-  .phase h4 {
+  .protocol-tag .bar { width: 24px; height: 1px; background: var(--teal); }
+  .protocol-head h4 {
     font-family: var(--serif);
     font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 400;
-    font-size: 1.6rem;
+    font-size: clamp(1.5rem, 2.4vw, 1.85rem);
     line-height: 1.15;
-    margin: 0 0 1rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.1rem;
+    color: var(--ink);
   }
-  .phase .objective {
+  .protocol-head .objective {
     font-family: var(--kr-serif);
     font-weight: 400;
-    color: var(--ink-soft);
-    margin-bottom: 1.5rem;
     font-size: 0.96rem;
-    line-height: 1.75;
-  }
-  .phase ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.5rem;
-  }
-  .phase ul li {
-    font-size: 0.92rem;
+    line-height: 1.8;
     color: var(--ink-soft);
-    padding: 0.4rem 0 0.4rem 1.2rem;
-    position: relative;
-    line-height: 1.5;
+    margin: 0 0 1.4rem;
   }
-  .phase ul li::before {
-    content: "—";
+  .protocol-head .timing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sepia);
+  }
+  .protocol-head .timing span + span::before {
+    content: "·";
+    margin-right: 0.8rem;
+    color: var(--line);
+  }
+  .protocol-body h5 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 0 0 0.9rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .protocol-body h5::before {
+    content: "";
+    width: 14px; height: 1px;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+  .protocol-body h5:not(:first-child) { margin-top: 1.8rem; }
+  .protocol-body ol, .protocol-body ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .protocol-body li {
+    position: relative;
+    padding: 0.35rem 0 0.35rem 2rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .protocol-body ol li::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
     position: absolute;
     left: 0;
+    top: 0.45rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+  }
+  .protocol-body ul li::before {
+    content: "—";
+    position: absolute;
+    left: 0.5rem;
+    top: 0.35rem;
     color: var(--teal);
   }
-  .phase .output {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--sepia);
-    border-top: 1px dashed var(--line);
-    padding-top: 1rem;
-    margin-top: 1.5rem;
-    line-height: 1.6;
+  .cond-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.8rem;
+    margin: 0;
   }
-  .phase .output strong {
-    color: var(--ink);
-    display: block;
-    letter-spacing: 0.1em;
+  .cond-grid > div {
+    padding: 0.85rem 1rem;
+    background: var(--bone-deep);
+    border-left: 2px solid var(--teal);
+  }
+  .cond-grid dt {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    font-size: 0.7rem;
-    margin-bottom: 0.4rem;
+    color: var(--sepia);
+    margin: 0 0 0.35rem;
+  }
+  .cond-grid dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .protocol-output {
+    margin-top: 1.8rem;
+    padding: 1.1rem 1.3rem;
+    background: var(--ink);
+    color: var(--bone);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    font-family: var(--kr-serif);
+    font-weight: 400;
+  }
+  .protocol-output strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal-bright);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  /* Statistics summary table */
+  .stats-block {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
+  }
+  .stats-block h5 {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin: 0 0 0.5rem;
+  }
+  .stats-block h6 {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 400;
+    font-size: 1.5rem;
+    margin: 0 0 1.8rem;
+  }
+  .stats-table {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 2fr;
+    border-top: 1px solid var(--line);
+  }
+  .stats-table > div {
+    padding: 0.95rem 1rem 0.95rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .stats-table .h {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    background: var(--bone-deep);
+    padding-left: 0.8rem;
+  }
+  .stats-table .stage {
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 400;
+    color: var(--teal);
+    font-size: 1rem;
+  }
+  @media (max-width: 700px) {
+    .stats-table { grid-template-columns: 1fr; border-top: none; }
+    .stats-table > div { padding: 0.4rem 0; border-bottom: none; }
+    .stats-table .h { display: none; }
+    .stats-table .stage { padding-top: 1rem; border-top: 1px solid var(--line); margin-top: 0.5rem; }
+    .stats-table .stage:first-child { border-top: none; margin-top: 0; padding-top: 0; }
   }
 
   /* Temperature gradient visual */
@@ -1270,71 +1395,327 @@
   </div>
 </section>
 
-<!-- ============== METHODOLOGY ============== -->
+<!-- ============== METHODOLOGY / PROTOCOL ============== -->
 <section id="method" class="method">
   <div class="container">
-    <div class="section-num reveal">§ 04 · Methodology</div>
+    <div class="section-num reveal">§ 04 · Protocol</div>
     <h2 class="section-title reveal">
-      Three phases. <em>Isolate, predate, scale.</em>
+      Six phases. <em>From sampling to validation.</em>
     </h2>
     <p class="section-kr reveal">
-      한국 연안에서 직접 분리한 균주로, 시뮬레이션 배출수에서, 기후 시나리오 온도 구간에 걸쳐
-      포식 효율을 정량 측정합니다.
+      한국 연안 현장 채집부터 굴 유생 생물학적 안전성 검증까지 ―
+      <i>Halobacteriovorax</i>의 분리·포식 효율·기후 회복탄력성·실제 처리 효과를
+      6단계로 정량 측정하는 통합 프로토콜.
     </p>
 
-    <div class="phase-grid">
+    <div class="protocol-list">
 
-      <div class="phase reveal">
-        <div class="phase-tag"><span class="bar"></span>PHASE 01</div>
-        <h4>Isolation &<br>Identification</h4>
-        <p class="objective">한국 연안 양식장에서 포식자(<i>Halobacteriovorax</i>)와 먹이(항생제 내성 <i>Vibrio</i>)를 모두 채집·동정.</p>
-        <ul>
-          <li>Sampling at Tongyeong, Wando, Geoje, Jeju</li>
-          <li><i>Vibrio</i> isolation on TCBS + ampicillin</li>
-          <li>Antibiotic resistance profiling (Kirby-Bauer, 6 antibiotics)</li>
-          <li>BALO isolation via double-agar overlay plaque assay</li>
-          <li>16S rDNA sequencing &amp; NCBI BLAST identification</li>
-        </ul>
-        <div class="output">
-          <strong>Expected output</strong>
-          5–8 antibiotic-resistant <i>Vibrio</i> strains and 2–5 sequenced <i>Halobacteriovorax</i> isolates from Korean marine sites.
+      <!-- ── PHASE 01 ── -->
+      <article class="protocol-block reveal">
+        <header class="protocol-head">
+          <div class="protocol-tag"><span class="bar"></span>PHASE 01 · Field Sampling</div>
+          <h4>Korean coastal site collection</h4>
+          <p class="objective">
+            한국 연안 양식 권역 4곳에서 양식장 배출수와 주변 해수를 동시 채집하여
+            포식자(<i>Halobacteriovorax</i>)와 먹이(항생제 내성 <i>Vibrio</i>) 분리의 출발점을 마련.
+          </p>
+          <div class="timing"><span>≈ 1 week</span><span>4 sites</span><span>June</span></div>
+        </header>
+        <div class="protocol-body">
+          <h5>Sampling sites</h5>
+          <ul>
+            <li>통영·거제 ― 패류·어류 양식 밀집 권역 (남해)</li>
+            <li>완도 ― 전복·해조류 주요 산지 (남서해)</li>
+            <li>제주 ― 280+ 광어 가두리, 유수식 시스템 운영</li>
+            <li>강원 동해 ― 비교 사이트, 연구자 거점 인근</li>
+          </ul>
+          <h5>Procedure</h5>
+          <ol>
+            <li>각 사이트의 양식장 <strong>배출구로부터 직접 효유수 2 L</strong> 채집</li>
+            <li>배출구에서 약 50 m 떨어진 <strong>주변 해수 2 L</strong> (배경 대조군) 동시 채집</li>
+            <li>현장 메타데이터 기록: GPS · 수온 · 염도(굴절계) · pH · 일시</li>
+            <li>멸균 오토클레이브 유리병 사용, 단열 박스로 <strong>상온 운송</strong> ― BALO는 저온 충격에 민감</li>
+            <li>채취 후 <strong>24시간 이내</strong> 실험실 처리 시작</li>
+          </ol>
+          <h5>Key conditions</h5>
+          <dl class="cond-grid">
+            <div><dt>Volume / site</dt><dd>2 L × 2 (effluent + ambient)</dd></div>
+            <div><dt>Container</dt><dd>Sterile autoclaved glass</dd></div>
+            <div><dt>Transport</dt><dd>Insulated, ambient T</dd></div>
+            <div><dt>Process within</dt><dd>≤ 24 h of collection</dd></div>
+          </dl>
+          <div class="protocol-output">
+            <strong>Expected output</strong>
+            4개 권역 × 2종(배출수 + 주변) = <strong>8개 시료 컬렉션</strong> 및 환경 메타데이터(T, S, pH, GPS).
+          </div>
         </div>
-      </div>
+      </article>
 
-      <div class="phase reveal">
-        <div class="phase-tag"><span class="bar"></span>PHASE 02</div>
-        <h4>Predation<br>Efficacy</h4>
-        <p class="objective">시뮬레이션 양식 배출수에서 포식자–먹이 상호작용을 정량화하고 최적 투입 비율을 결정.</p>
-        <ul>
-          <li>Microcosm trials — sterile seawater + <i>Vibrio</i> at 10⁷ CFU/mL</li>
-          <li>Predator:prey ratios — 1:1, 1:10, 1:100</li>
-          <li>OD₆₀₀ + plate counts at 0, 12, 24, 36, 48 h</li>
-          <li>Antibiotic-resistant CFU enumeration on selective media</li>
-          <li>Statistics: Student's t-test, n = 3</li>
-        </ul>
-        <div class="output">
-          <strong>Expected output</strong>
-          Predation efficiency matrix; identification of optimal predator strain and MOI for Phase 03.
+      <!-- ── PHASE 02 ── -->
+      <article class="protocol-block reveal">
+        <header class="protocol-head">
+          <div class="protocol-tag"><span class="bar"></span>PHASE 02 · Vibrio Isolation</div>
+          <h4>Antibiotic-resistant <em>Vibrio</em> recovery &amp; ID</h4>
+          <p class="objective">
+            한국 양식 배출수로부터 다제 내성 <i>Vibrio</i> 균주를 선택 분리·동정하고,
+            6종 항생제에 대한 저항성 프로파일을 작성.
+          </p>
+          <div class="timing"><span>≈ 3 weeks</span><span>5–8 strains expected</span><span>June–July</span></div>
+        </header>
+        <div class="protocol-body">
+          <h5>Step 1 · Selective plating</h5>
+          <ol>
+            <li>해수 시료를 원액·10⁻¹·10⁻² 희석으로 <strong>TCBS + 암피실린(32 µg/mL)</strong> 한천에 100 µL 도말</li>
+            <li>30 °C, 18–24 시간 배양</li>
+            <li>형태학적으로 구분되는 <strong>30–40개 콜로니</strong> 선택 (황색=자당 발효, 녹색=비발효)</li>
+            <li>TCBS + 암피실린 plate에 2회 streak으로 순수 분리</li>
+            <li>해양 한천 사면 단기 보관 + 15 % 글리세롤 stock −80 °C 장기 보관</li>
+          </ol>
+          <h5>Step 2 · Antibiotic resistance profiling (Kirby-Bauer)</h5>
+          <ul>
+            <li>Mueller-Hinton + 2 % NaCl 한천에 disc diffusion</li>
+            <li>패널: Ampicillin 10 / Ciprofloxacin 5 / Tetracycline 30 / Chloramphenicol 30 / Gentamicin 10 / Colistin 10 (µg)</li>
+            <li>30 °C 18 h 후 inhibition zone 측정 → CLSI 기준으로 R/I/S 분류</li>
+            <li>≥ 3종 항생제 내성을 보이는 <strong>다제 내성 균주만 후속 단계로 진행</strong></li>
+          </ul>
+          <h5>Step 3 · Molecular identification (16S rDNA)</h5>
+          <ol>
+            <li>Genomic DNA 추출 (boil-prep 또는 commercial kit)</li>
+            <li>16S rDNA PCR ― 27F / 1492R 프라이머</li>
+            <li>조건: 95 °C 5 min → (95 °C 30s · 55 °C 30s · 72 °C 90s) × 30 cycles → 72 °C 7 min</li>
+            <li>1 % agarose 전기영동으로 ~1,500 bp 밴드 확인</li>
+            <li>Macrogen 또는 Cosmogenetech Sanger sequencing → NCBI BLAST 동정</li>
+          </ol>
+          <div class="protocol-output">
+            <strong>Expected output</strong>
+            <i>V. parahaemolyticus</i>, <i>V. vulnificus</i>, <i>V. harveyi</i> 등 한국 해양 양식 주요 병원체를 포함한
+            <strong>5–8개 다제 내성 <i>Vibrio</i> 균주</strong> 패널 + 항생제 저항성 매트릭스.
+          </div>
         </div>
-      </div>
+      </article>
 
-      <div class="phase reveal">
-        <div class="phase-tag"><span class="bar"></span>PHASE 03</div>
-        <h4>Climate<br>Gradient</h4>
-        <p class="objective">현재 및 +5°C 시나리오까지의 온도 구간에서 처리 효율의 회복탄력성을 측정.</p>
-        <ul>
-          <li>Top strain re-tested across 18 / 23 / 25 / 28 °C</li>
-          <li>Vibrio reduction kinetics at each temperature</li>
-          <li>Q₁₀ values for predation rate calculated</li>
-          <li>Two-way ANOVA: temperature × time, post-hoc Tukey HSD</li>
-          <li>Optional: oyster larval bioassay (<i>Crassostrea gigas</i>)</li>
-        </ul>
-        <div class="output">
-          <strong>Expected output</strong>
-          Temperature-efficacy profile; deployment protocol with recommended dosing &amp; thermal range.
+      <!-- ── PHASE 03 ── -->
+      <article class="protocol-block reveal">
+        <header class="protocol-head">
+          <div class="protocol-tag"><span class="bar"></span>PHASE 03 · Halobacteriovorax Isolation</div>
+          <h4>Marine BALO recovery via plaque assay</h4>
+          <p class="objective">
+            동일한 한국 연안 시료에서 농화 배양·여과·이중 한천 plaque assay를 통해
+            <i>Halobacteriovorax</i>를 분리하고 16S rDNA로 동정.
+          </p>
+          <div class="timing"><span>≈ 3 weeks</span><span>2–5 strains expected</span><span>July</span></div>
+        </header>
+        <div class="protocol-body">
+          <h5>Step 1 · Enrichment culture</h5>
+          <ol>
+            <li>250 mL 플라스크에 원시료 해수 50 mL + Phase 02 분리 <i>V. parahaemolyticus</i> overnight 배양 5 mL (~10⁸ CFU/mL)</li>
+            <li>25 °C · 150 rpm 진탕 배양 48–72 h ― 시료 내 잠재 포식 박테리아만 선택적으로 증폭</li>
+          </ol>
+          <h5>Step 2 · Filtration (size-based pre-purification)</h5>
+          <ul>
+            <li>0.45 µm 시린지 필터 통과 ― BALO(~0.3 µm)는 통과, 먹이 세포 및 대부분의 타 박테리아는 차단</li>
+            <li>여과액 = crude <i>Halobacteriovorax</i> preparation</li>
+          </ul>
+          <h5>Step 3 · Double-agar overlay plaque assay</h5>
+          <ol>
+            <li>Bottom layer: <strong>DNB(1/10 dilute nutrient broth) + 2.5 % NaCl 한천</strong> 페트리에 분주·고화</li>
+            <li>Top layer: 0.6 % soft agar 4 mL (45 °C) + V. parahaemolyticus overnight 200 µL + 여과액 100 µL → 부드럽게 혼합 후 overlay</li>
+            <li>25 °C · 3–5 일 배양</li>
+            <li>먹이 lawn에 형성된 <strong>투명 plaque</strong> ― 단일 BALO 포식 사건의 흔적</li>
+          </ol>
+          <h5>Step 4 · Plaque purification &amp; confirmation</h5>
+          <ul>
+            <li>멸균 Pasteur 파스퇴르 피펫으로 plaque agar plug 채취 → 신규 농화 플라스크로 전이</li>
+            <li>단일 plaque 출발로 <strong>3회 반복</strong>하여 clonal purity 확보</li>
+            <li>위상차 현미경 100× (oil): 0.3 × 1 µm, 고속 운동성, comma 형태 확인</li>
+            <li>16S rDNA PCR + Sanger seq → BLAST로 <i>Halobacteriovorax</i> 속 확인</li>
+          </ul>
+          <div class="protocol-output">
+            <strong>Expected output / Contingency</strong>
+            한국 연안 분리 <strong>2–5개 정제 <i>Halobacteriovorax</i> 균주</strong>. 단일 균주만 확보되어도 후속 단계 진행 가능.
+            현장 분리가 실패하는 경우 ― 가능성 낮음 ― 대학 culture collection 백업 활용.
+          </div>
         </div>
-      </div>
+      </article>
 
+      <!-- ── PHASE 04 ── -->
+      <article class="protocol-block reveal">
+        <header class="protocol-head">
+          <div class="protocol-tag"><span class="bar"></span>PHASE 04 · Predation Efficacy Screening</div>
+          <h4>Predator–prey matrix screen</h4>
+          <p class="objective">
+            분리된 BALO 균주가 어느 <i>Vibrio</i> 균주를 효과적으로 포식하는지 정량화하여
+            Phase 05·06으로 진입할 최적 조합을 선별.
+          </p>
+          <div class="timing"><span>≈ 1 week</span><span>n = 3</span><span>Aug</span></div>
+        </header>
+        <div class="protocol-body">
+          <h5>Microcosm setup</h5>
+          <ul>
+            <li>50 mL Falcon tube에 <strong>멸균 해수 20 mL</strong> (0.2 µm 여과 + 오토클레이브)</li>
+            <li><i>Vibrio</i> 접종: OD₆₀₀ = 0.5 (~10⁸ CFU/mL)</li>
+            <li>Treatment: <i>Halobacteriovorax</i> 추가, MOI(predator:prey) <strong>≈ 1:10</strong></li>
+            <li>Control: BALO 미포함</li>
+            <li>각 조건 triplicate (n = 3)</li>
+          </ul>
+          <h5>Incubation &amp; measurements</h5>
+          <ol>
+            <li>25 °C · 120 rpm 진탕 배양 · 48 시간</li>
+            <li><strong>OD₆₀₀ 측정</strong> ― 0, 12, 24, 36, 48 h (분광광도계)</li>
+            <li>0 h, 48 h: TCBS + 암피실린 직렬 희석 도말로 <strong>잔존 내성 <i>Vibrio</i> CFU/mL</strong> 카운트</li>
+          </ol>
+          <h5>Conditions</h5>
+          <dl class="cond-grid">
+            <div><dt>Temperature</dt><dd>25 °C</dd></div>
+            <div><dt>Shaking</dt><dd>120 rpm orbital</dd></div>
+            <div><dt>MOI</dt><dd>1:10 (predator:prey)</dd></div>
+            <div><dt>Replicates</dt><dd>n = 3 per strain</dd></div>
+            <div><dt>Statistics</dt><dd>Student's t-test, α = 0.05</dd></div>
+            <div><dt>Threshold</dt><dd>≥ 70 % reduction in 48 h</dd></div>
+          </dl>
+          <div class="protocol-output">
+            <strong>Expected output</strong>
+            <strong>3–5개 고감수성 <i>Vibrio</i> 균주</strong> 식별 (BALO 처리로 ≥ 70 % 개체수 감소)
+            ― Phase 05의 mixed inoculum 구성 요소로 사용.
+          </div>
+        </div>
+      </article>
+
+      <!-- ── PHASE 05 ── -->
+      <article class="protocol-block reveal">
+        <header class="protocol-head">
+          <div class="protocol-tag"><span class="bar"></span>PHASE 05 · Climate Gradient</div>
+          <h4>Temperature-resilience of treatment</h4>
+          <p class="objective">
+            현재 및 +3 °C 기후 온난화 시나리오까지 한국 해수면 온도 구간에 걸쳐
+            BALO 포식 효율의 회복탄력성을 정량 측정.
+          </p>
+          <div class="timing"><span>≈ 2–4 weeks</span><span>36 microcosms</span><span>Aug</span></div>
+        </header>
+        <div class="protocol-body">
+          <h5>Simulated effluent preparation</h5>
+          <ul>
+            <li>현장 해수 0.2 µm 여과 멸균</li>
+            <li>Phase 04에서 가장 강하게 포식된 3개 <i>Vibrio</i> 균주의 <strong>혼합 접종체</strong> (실제 배출수 다종 오염 모사)</li>
+            <li>최종 <i>Vibrio</i> 농도: ~10⁷ CFU/mL (고오염 배출수 대표 수준)</li>
+          </ul>
+          <h5>Experimental matrix · 3 × 4 × 3 design</h5>
+          <dl class="cond-grid">
+            <div><dt>A1–A4</dt><dd><i>Vibrio</i> only · 15·20·25·28 °C</dd></div>
+            <div><dt>B1–B4</dt><dd><i>Vibrio</i> + BALO · 15·20·25·28 °C</dd></div>
+            <div><dt>C1–C4</dt><dd>Sterile baseline · 15·20·25·28 °C</dd></div>
+            <div><dt>Total</dt><dd>12 조건 × 3 replicates = <strong>36</strong></dd></div>
+          </dl>
+          <h5>Temperature rationale</h5>
+          <ul>
+            <li><strong>15 °C</strong> ― 한국 연안 봄·가을, <i>Vibrio</i> 시즌 미만</li>
+            <li><strong>20 °C</strong> ― 초여름, <i>Vibrio</i> 개체수 증가 시작</li>
+            <li><strong>25 °C</strong> ― 현재 남해 여름 정점, <i>Vibrio</i> 시즌 절정</li>
+            <li><strong>28 °C</strong> ― +3 °C 온난화 시나리오, 장기 극단</li>
+          </ul>
+          <h5>Measurements &amp; analysis</h5>
+          <ol>
+            <li>OD₆₀₀ 매 12 시간 측정, 총 72 시간 (0·12·24·36·48·60·72 h)</li>
+            <li>CFU/mL on TCBS + 암피실린 ― 0·24·48·72 h</li>
+            <li>각 시점 시각 turbidity 사진 documentation</li>
+            <li><strong>Two-way ANOVA</strong>: treatment(BALO/control) × temperature(4 levels)</li>
+            <li>Post-hoc <strong>Tukey HSD</strong>로 온도 그룹 간 pairwise 비교</li>
+            <li>각 온도별 % 감소율 계산 → 최적 작동 범위 도출</li>
+          </ol>
+          <div class="protocol-output">
+            <strong>Headline question</strong>
+            온난화 영역에 진입할수록 BALO 효율이 유지되는가, 또는 <i>Vibrio</i> 증식 속도를 따라잡거나 능가하는가
+            ― 만약 후자가 사실이라면 이는 본 연구의 핵심 발견.
+          </div>
+        </div>
+      </article>
+
+      <!-- ── PHASE 06 ── -->
+      <article class="protocol-block reveal">
+        <header class="protocol-head">
+          <div class="protocol-tag"><span class="bar"></span>PHASE 06 · Larval Bioassay</div>
+          <h4>Biological safety validation</h4>
+          <p class="objective">
+            BALO 처리 효유수가 실제로 해양 생물에 안전한지 ― 굴 유생(<i>Crassostrea gigas</i>) 생존율로 검증.
+            "박테리아 감소"에서 "생물학적 안전성"으로 결론을 끝까지 닫는 단계.
+          </p>
+          <div class="timing"><span>≈ 1 week</span><span>~400–500 larvae</span><span>Sept</span></div>
+        </header>
+        <div class="protocol-body">
+          <h5>Larval source</h5>
+          <ul>
+            <li><i>Crassostrea gigas</i> D-stage 유생, 수정 후 2일</li>
+            <li>한국 패류 부화장 (통영·완도·태안권) 공급</li>
+            <li>aerated 단열 컨테이너로 운송 → 실험 온도에 2 시간 적응</li>
+          </ul>
+          <h5>Five water types · pre-treated 24 h before larvae added</h5>
+          <dl class="cond-grid">
+            <div><dt>Group 1 · Clean</dt><dd>멸균 여과 해수 (음성 대조)</dd></div>
+            <div><dt>Group 2 · Vibrio</dt><dd>해수 + 혼합 <i>Vibrio</i> ~10⁷ CFU/mL (무처리 오염 효유수)</dd></div>
+            <div><dt>Group 3 · Antibiotic</dt><dd>해수 + <i>Vibrio</i>, 암피실린 32 µg/mL 24 h 처리 (현행 기준)</dd></div>
+            <div><dt>Group 4 · BALO-treated</dt><dd>해수 + <i>Vibrio</i>, BALO 24 h 사전 처리 (실험 처리)</dd></div>
+            <div><dt>Group 5 · BALO-only</dt><dd>해수 + BALO만 (BALO 안전성 대조)</dd></div>
+          </dl>
+          <h5>Critical framing</h5>
+          <ul>
+            <li><strong>병든 유생을 치료하는 것이 아님</strong> ― 사전 처리된 물이 안전한지 측정하는 것</li>
+            <li>이것이 선행 연구(예: Vp4–oyster larvae study)와의 결정적 프레이밍 차이</li>
+          </ul>
+          <h5>Setup &amp; measurements</h5>
+          <ol>
+            <li>24-well plate에 well당 처리수 3 mL + 유생 10–20개체</li>
+            <li>각 그룹 4 replicates (n = 4) ― 정적 배양 (진탕 없음, 유생 fragile)</li>
+            <li>실험 온도: Phase 05에서 도출된 최적 온도 (보통 25 °C, 28 °C 효율이 유지되면 양쪽 모두)</li>
+            <li>Live / dead 카운트: 0 · 12 · 24 · 36 h ― 해부 현미경 관찰</li>
+            <li>Live = 어두운 불투명 체, 내부 장기 운동, 자극 반응. Dead = 투명, 무운동, 무반응.</li>
+            <li>각 well % 생존율 → <strong>One-way ANOVA + Tukey HSD</strong>로 5 그룹 간 비교</li>
+          </ol>
+          <h5>Key comparisons</h5>
+          <ul>
+            <li><strong>G4 vs G2</strong> → BALO 처리가 무처리 오염 대비 생존율 개선?</li>
+            <li><strong>G4 vs G3</strong> → BALO 처리가 항생제 처리와 동등 또는 우수?</li>
+            <li><strong>G5 vs G1</strong> → BALO 자체 비독성 확인?</li>
+            <li><strong>G4 vs G1</strong> → BALO 처리수가 청정 해수에 얼마나 근접?</li>
+          </ul>
+          <div class="protocol-output">
+            <strong>Expected outcome (if hypothesis holds)</strong>
+            G1 ≈ 85–95 % · G2 ≈ 20–40 % · G3 ≈ 60–80 % · <strong>G4 ≈ 70–85 %</strong> · G5 ≈ 85–95 %.
+            BALO 처리 그룹이 항생제 처리와 동등 또는 그 이상의 생존율을 보이며 비독성으로 확인되는 것이 핵심 결과.
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Statistical analysis summary -->
+    <div class="stats-block reveal">
+      <h5>Statistical Analysis Plan</h5>
+      <h6>All tests at α = 0.05 · Excel / R / GraphPad Prism</h6>
+      <div class="stats-table">
+        <div class="h">Phase</div>
+        <div class="h">Test</div>
+        <div class="h">Variables</div>
+
+        <div class="stage">Phase 04</div>
+        <div>Independent t-test</div>
+        <div>OD₆₀₀ &amp; CFU at each time point — treatment vs. control</div>
+
+        <div class="stage">Phase 05</div>
+        <div>Two-way ANOVA</div>
+        <div>treatment × temperature (4 levels) → % <i>Vibrio</i> reduction</div>
+
+        <div class="stage">Phase 05</div>
+        <div>Tukey HSD</div>
+        <div>Post-hoc pairwise comparisons across temperature groups</div>
+
+        <div class="stage">Phase 06</div>
+        <div>One-way ANOVA</div>
+        <div>% larval survival across 5 groups</div>
+
+        <div class="stage">Phase 06</div>
+        <div>Tukey HSD</div>
+        <div>Post-hoc pairwise comparisons across treatment groups</div>
+      </div>
     </div>
 
     <!-- Temperature gradient strip -->
@@ -1438,28 +1819,28 @@
     <div class="tl-list">
       <div class="tl-row reveal">
         <div class="tl-month">June</div>
-        <div class="tl-tag">Field · Phase 01</div>
-        <div class="tl-desc">Submit research proposal · field sampling at coastal aquaculture sites · begin <i>Vibrio</i> isolation.</div>
+        <div class="tl-tag">Phase 01 · 02 begin</div>
+        <div class="tl-desc">Submit research proposal · 통영·완도·제주·강원 4개 권역 현장 채집 · TCBS + 암피실린 선택 분리 시작.</div>
       </div>
       <div class="tl-row reveal">
         <div class="tl-month">July</div>
-        <div class="tl-tag">Phase 01 cont. · 02 begin</div>
-        <div class="tl-desc">Complete antibiotic resistance profiling and 16S sequencing · begin <i>Halobacteriovorax</i> isolation cycles.</div>
+        <div class="tl-tag">Phase 02 cont. · 03 begin</div>
+        <div class="tl-desc">Kirby-Bauer 항생제 패널 + 16S 시퀀싱 완료 · <i>Halobacteriovorax</i> 농화 배양·plaque assay 사이클 (2–3주 소요).</div>
       </div>
       <div class="tl-row reveal">
         <div class="tl-month">August</div>
-        <div class="tl-tag">Phase 02 · 03 begin</div>
-        <div class="tl-desc">Predation screening complete · temperature gradient experiments commence.</div>
+        <div class="tl-tag">Phase 04 · 05</div>
+        <div class="tl-desc">Predation screening (1주) · 온도 구배 실험 15·20·25·28 °C ― 단일 인큐베이터 시 순차 진행으로 ~4주.</div>
       </div>
       <div class="tl-row reveal">
         <div class="tl-month">September</div>
-        <div class="tl-tag">Phase 03 · Bioassay</div>
-        <div class="tl-desc">Climate gradient analysis · optional oyster larval bioassay · figure preparation.</div>
+        <div class="tl-tag">Phase 06 · Analysis</div>
+        <div class="tl-desc">굴 유생 생물학적 안전성 검증 (24h pre-treatment + 36h 관찰) · 통계 분석 · 도표 작성.</div>
       </div>
       <div class="tl-row reveal">
         <div class="tl-month">October</div>
         <div class="tl-tag">Write-up</div>
-        <div class="tl-desc">Final report · presentation materials · rehearsal.</div>
+        <div class="tl-desc">최종 연구 보고서 · 발표 자료 · 리허설.</div>
       </div>
       <div class="tl-row final reveal">
         <div class="tl-month">Nov 12</div>
